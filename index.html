@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local SEO Grid and Radius Calculator (CSV, GeoJSON)</title>
+<meta name="description" content="Generate a 3x3 to 11x11 grid of coordinates around a business location for local rank tracking and territory planning. Haversine math in the browser, download CSV or GeoJSON.">
+<link rel="canonical" href="https://blureshot.github.io/local-seo-grid-radius-calc/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Local SEO grid and radius calculator</h1>
+  <p class="lead">Pick a center point, a radius and a grid size. The page places evenly spaced points around the center, shows how far each one is, and lets you download them as CSV or GeoJSON for a rank tracker, a spreadsheet or a GIS tool. Everything is calculated in your browser.</p>
+</header>
+
+<main class="grid">
+  <form id="form" class="card" autocomplete="off">
+    <label>Center: latitude, longitude or a Google Maps link
+      <input id="center" name="center" placeholder="40.7128, -74.0060">
+    </label>
+    <p id="centerHint" class="hint"></p>
+    <div class="two">
+      <label>Radius<input id="radius" name="radius" inputmode="decimal"></label>
+      <label>Unit
+        <select id="unit" name="unit"><option value="km">kilometers</option><option value="mi">miles</option></select>
+      </label>
+    </div>
+    <div class="two">
+      <label>Grid size
+        <select id="size" name="size">
+          <option value="3">3 x 3</option><option value="5">5 x 5</option><option value="7">7 x 7</option>
+          <option value="9">9 x 9</option><option value="11">11 x 11</option>
+        </select>
+      </label>
+      <label>Shape
+        <select id="shape" name="shape"><option value="square">square</option><option value="circle">circle (drop corners)</option></select>
+      </label>
+    </div>
+    <p class="hint">Radius is the distance from the center to the outer row and column. Points are spaced by 2 x radius / (size - 1).</p>
+    <div class="buttons">
+      <button type="button" id="csv">Download CSV</button>
+      <button type="button" id="geojson">Download GeoJSON</button>
+      <button type="button" id="copy" class="ghost">Copy link</button>
+    </div>
+    <p id="status" class="hint" aria-live="polite"></p>
+    <dl class="stats">
+      <div><dt>Points</dt><dd id="sPoints">-</dd></div>
+      <div><dt>Spacing</dt><dd id="sStep">-</dd></div>
+      <div><dt>Farthest point</dt><dd id="sMax">-</dd></div>
+      <div><dt>Area covered</dt><dd id="sArea">-</dd></div>
+    </dl>
+  </form>
+
+  <section class="card preview">
+    <h2>Preview</h2>
+    <svg id="svg" viewBox="0 0 400 400" role="img" aria-label="Grid preview"></svg>
+    <p class="hint">North is up. The ring shows the radius. Hover a point to see its id.</p>
+  </section>
+
+  <section class="card wide">
+    <h2>Points</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Id</th><th>Latitude</th><th>Longitude</th><th>Distance</th><th>Bearing</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card wide notes">
+    <h2>How the points are placed</h2>
+    <p>Each row keeps one latitude, found by moving north or south from the center along the meridian. Points in a row are spaced by the same distance along that parallel, so the grid stays square on the ground instead of in degrees: at 40 degrees north, one kilometer east is about 0.0117 degrees of longitude but one kilometer north is about 0.0090 degrees of latitude.</p>
+    <p>Distances from the center use the haversine formula on a sphere with the mean Earth radius of 6371.0088 km. Over a few dozen kilometers the error against the real ellipsoid stays well under one percent. Longitudes wrap at 180 degrees, and grids that would reach past 85 degrees of latitude are refused.</p>
+    <p>A common use: check where a business ranks for one search at every point of the grid, then repeat after changes to its listing. Smaller spacing (1 km or less) suits dense cities, where results change from street to street. Larger spacing suits rural service areas.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Planning outreach in these areas? <a class="cta" href="https://easymapleads.com/?utm_source=github&amp;utm_campaign=grid-radius-calc">EasyMapLeads</a> searches Google Maps by location and category and exports business names, addresses, phone numbers and emails to CSV or Excel.</p>
+  <p>MIT licensed. Source: <a href="https://github.com/blureshot/local-seo-grid-radius-calc">github.com/blureshot/local-seo-grid-radius-calc</a></p>
+</footer>
+<script src="grid.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
