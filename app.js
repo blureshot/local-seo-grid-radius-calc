@@ -41,8 +41,9 @@
     var scale = half / g.radiusKm;
     el("rect", { x: pad, y: pad, width: size - 2 * pad, height: size - 2 * pad, "class": "frame" }, svg);
     el("circle", { cx: cx, cy: cy, r: half, "class": "ring" }, svg);
-    el("line", { x1: cx, y1: pad - 14, x2: cx, y2: pad - 4, "class": "north" }, svg);
-    var n = el("text", { x: cx + 6, y: pad - 6, "class": "label" }, svg);
+    el("line", { x1: 10, y1: 24, x2: 10, y2: 6, "class": "north" }, svg);
+    el("path", { d: "M6 10 L10 4 L14 10 Z", "class": "north-tip" }, svg);
+    var n = el("text", { x: 16, y: 20, "class": "label" }, svg);
     n.textContent = "N";
     var r = g.points.length;
     var dot = r > 81 ? 3.5 : r > 49 ? 4.5 : 6;
