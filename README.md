@@ -56,7 +56,7 @@ This tool gives you the points. If you also need the list of businesses in each 
 ```bash
 git clone https://github.com/blureshot/local-seo-grid-radius-calc
 cd local-seo-grid-radius-calc
-node --test test/        # Node 18 or newer
+node --test test/*.test.js        # Node 18 or newer
 python3 -m http.server   # then open http://localhost:8000
 ```
 

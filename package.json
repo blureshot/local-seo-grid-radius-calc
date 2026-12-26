@@ -5,6 +5,6 @@
   "description": "Geo grid of coordinates around a center point for local rank tracking, CSV and GeoJSON export",
   "license": "MIT",
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test test/*.test.js"
   }
 }
