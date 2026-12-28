@@ -21,7 +21,7 @@ jobs:
           docker run --rm "$IMAGE:test" 40.7128,-74.0060 --radius 5 --size 7
           docker run --rm "$IMAGE:test" "40.7128,-74.0060" --radius 3 --unit mi --size 5 --shape circle --format csv
           docker run --rm "$IMAGE:test" 40.7128,-74.0060 --size 9 --format geojson
-          docker run --rm "$IMAGE:test" id
+          docker run --rm --entrypoint id "$IMAGE:test"
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
