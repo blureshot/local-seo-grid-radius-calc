@@ -1,5 +1,7 @@
 # local-seo-grid-radius-calc
 
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/blureshot/local-seo-grid-radius-calc)
+
 A browser tool that places an evenly spaced grid of coordinates around a center point: 3x3 up to 11x11 points, a radius in kilometers or miles, square or circle shape. Use it to plan local rank tracking (check how a business ranks for one search at each point), split a service area into territories, or plan field visits. Export the points as CSV or GeoJSON.
 
 **Open it:** https://blureshot.github.io/local-seo-grid-radius-calc/
