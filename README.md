@@ -62,6 +62,36 @@ node --test test/*.test.js        # Node 18 or newer
 python3 -m http.server   # then open http://localhost:8000
 ```
 
+## Command line
+
+Node 18 or newer, no dependencies. Install with Homebrew:
+
+```sh
+brew install blureshot/tap/local-seo-grid-radius-calc
+geo-grid 40.7128,-74.0060 --radius 5 --size 7
+geo-grid "40.7128,-74.0060" --radius 3 --unit mi --size 5 --shape circle --format csv
+geo-grid 40.7128,-74.0060 --size 9 --format geojson
+```
+
+Or run it from a clone:
+
+```sh
+git clone https://github.com/blureshot/local-seo-grid-radius-calc
+cd local-seo-grid-radius-calc
+node bin/geo-grid.js --help
+```
+
+`geo-grid --help` lists every option.
+
+## Docker
+
+Public image (`node:20-alpine`, runs as a non-root user):
+
+```sh
+docker run --rm ghcr.io/blureshot/local-seo-grid-radius-calc 40.7128,-74.0060 --radius 5 --size 7
+docker run --rm ghcr.io/blureshot/local-seo-grid-radius-calc "40.7128,-74.0060" --radius 3 --unit mi --size 5 --shape circle --format csv
+```
+
 ## License
 
 MIT
